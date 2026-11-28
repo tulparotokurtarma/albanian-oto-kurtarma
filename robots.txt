@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Preview pages remain noindex until the live domain is verified.
