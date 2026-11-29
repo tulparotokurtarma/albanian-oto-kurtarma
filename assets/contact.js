@@ -4,12 +4,15 @@
   if(window.__albanianContactSetup)return;
   window.__albanianContactSetup=true;
   const container='GTM-NL6NQTXJ';
+  const adsId='AW-18601550927';
+  const phoneConversion=adsId+'/xeBJCKfh5sEdEM_I9KVF';
   const key='albanian_ad_measurement_v1';
   const dl=window.dataLayer=window.dataLayer||[];
   let choice=null,loaded=false;
   try{choice=localStorage.getItem(key);}catch(e){}
   if(choice!=='yes'&&choice!=='no')choice=null;
   function gtag(){dl.push(arguments);}
+  window.gtag=gtag;
   gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
   function load(){
     if(loaded||choice!=='yes')return;
@@ -20,6 +23,13 @@
     tag.async=true;
     tag.src='https://www.googletagmanager.com/gtm.js?id='+container;
     document.head.appendChild(tag);
+    // Explicit Ads destination for the provided conversion snippet.
+    gtag('js',new Date());
+    gtag('config',adsId,{allow_ad_personalization_signals:false});
+    const adsTag=document.createElement('script');
+    adsTag.async=true;
+    adsTag.src='https://www.googletagmanager.com/gtag/js?id='+adsId;
+    document.head.appendChild(adsTag);
   }
   const notice=document.createElement('section');
   notice.className='measurement-notice';
@@ -50,11 +60,15 @@
   const footer=document.querySelector('footer');
   if(footer)footer.appendChild(settings);
   document.addEventListener('click',function(e){
-    const a=e.target.closest('a[data-contact]');
+    const a=e.target.closest('a[href^="tel:"],a[data-contact="whatsapp"]');
     if(!a||choice!=='yes')return;
-    const type=a.dataset.contact;
-    if(type!=='phone'&&type!=='whatsapp')return;
-    dl.push({event:type==='phone'?'phone_click':'whatsapp_click',placement:a.dataset.placement||'unknown',page_path:location.pathname});
+    if(a.getAttribute('href').toLowerCase().startsWith('tel:')){
+      // A single Ads conversion command; do not add a parallel GTM click conversion.
+      // Native tel navigation stays intact even when tracking is unavailable.
+      gtag('event','conversion',{send_to:phoneConversion});
+    }else{
+      dl.push({event:'whatsapp_click',placement:a.dataset.placement||'unknown',page_path:location.pathname});
+    }
   });
   load();
 })();
