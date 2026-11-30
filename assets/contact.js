@@ -90,22 +90,28 @@
   const footer=document.querySelector('footer');
   if(footer)footer.appendChild(settings);
 
-  document.addEventListener('click',function(e){
-    const a=e.target.closest('a[href^="tel:"],a[data-contact="whatsapp"]');
-    if(!a)return;
+ document.addEventListener('click',function(e){
+  const a=e.target.closest('a[href^="tel:"],a[data-contact="whatsapp"]');
+  if(!a)return;
 
-    if(a.getAttribute('href').toLowerCase().startsWith('tel:')){
-      gtag('event','conversion',{
-        send_to:phoneConversion
-      });
-    }else if(choice==='yes'){
+  if(a.getAttribute('href').toLowerCase().startsWith('tel:')){
+    gtag('event','conversion',{
+      send_to:phoneConversion
+    });
+  }else{
+    gtag('event','conversion',{
+      send_to:'AW-18601550927/_ZpQCNTkr8IdEM_I9KVF'
+    });
+
+    if(choice==='yes'){
       dl.push({
         event:'whatsapp_click',
         placement:a.dataset.placement||'unknown',
         page_path:location.pathname
       });
     }
-  });
+  }
+});
 
   loadGTM();
 })();
