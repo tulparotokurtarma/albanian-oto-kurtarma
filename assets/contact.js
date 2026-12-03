@@ -6,7 +6,7 @@
 
   const container='GTM-NL6NQTXJ';
   const adsId='AW-18601550927';
-  const phoneConversion=adsId+'/xeBJCKfh5sEdEM_I9KVF';
+  const phoneConversion=adsId+'/LLX9CM_0tsQdEM_I9KVF';
   const key='albanian_ad_measurement_v1';
   const dl=window.dataLayer=window.dataLayer||[];
 
