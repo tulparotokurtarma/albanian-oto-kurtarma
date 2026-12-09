@@ -20,3 +20,6 @@
   min-height:44px!important;
   padding:2px 8px!important;
 }
+
+/* Mobile contact priority */
+@media(max-width:700px){.hero>.hero-copy{grid-row:1}.hero>.ctas{grid-row:2}.hero>figure{grid-row:3}.hero>figure img{height:auto;max-height:180px}.hero>.ctas{margin-top:10px}.hero h1{overflow-wrap:anywhere}.navcall{flex-shrink:0}.sticky .ctas a{min-width:0}.sticky .ctas a span{overflow-wrap:anywhere}body{padding-bottom:calc(100px + env(safe-area-inset-bottom))}}
