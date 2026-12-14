@@ -38,6 +38,7 @@
 
 /* Mobile contact priority */
 @media(max-width:700px){.hero>.hero-copy{grid-row:1}.hero>.ctas{grid-row:2}.hero>figure{grid-row:3}.hero>figure img{height:auto;max-height:180px}.hero>.ctas{margin-top:10px}.hero h1{overflow-wrap:anywhere}.navcall{flex-shrink:0}.sticky .ctas a{min-width:0}.sticky .ctas a span{overflow-wrap:anywhere}body{padding-bottom:calc(100px + env(safe-area-inset-bottom))}}
+.hero-quick{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.hero-quick a{display:inline-flex;align-items:center;min-height:44px;padding:7px 10px;border:1px solid #796d35;border-radius:8px;font-size:13px;font-weight:700;color:#ffe66c;background:#15181b}.hero-quick a:hover{text-decoration:underline}@media(max-width:700px){.hero-quick{gap:5px;margin-top:8px}.hero-quick a{font-size:12px;padding:5px 8px}.hero .ctas{margin-bottom:6px}}
 </style>
 <script defer src="assets/contact.js"></script>
 </head>
@@ -74,8 +75,9 @@
 <section class="hero wrap">
 <div class="hero-copy">
 <div class="eyebrow">İSTANBUL AVRUPA YAKASI • 7/24</div>
-<h1>7/24 EN YAKIN ÇEKİCİ <em>OTO KURTARMA</em></h1>
-<p>Acil çekici mi gerekiyor? Albanian Oto Kurtarma ile 7/24 iletişime geçin. Arızalı veya kazalı aracınızı servise ya da belirlediğiniz adrese taşıma talebinizi iletin. Konumunuza göre araç uygunluğunu, tahmini ulaşım süresini ve fiyatı öğrenin.</p>
+<h1>EN YAKIN ÇEKİCİ <em>7/24 OTO KURTARMA</em></h1>
+<p>Aracınız yolda mı kaldı? İstanbul Avrupa Yakası'nda acil çekici için hemen arayın. Konumunuzu paylaşın; çekici uygunluğunu, tahmini geliş süresini ve taşıma ücretini öğrenin.</p>
+<div class="hero-quick" aria-label="Hızlı hizmet bilgisi"><a href="#hizli-bilgi">Çekici fiyatı öğren</a><a href="#hizmetler">Çekici seçenekleri</a><a href="#bolgeler">Hizmet bölgeleri</a></div>
 </div>
 
 <figure>
@@ -136,7 +138,7 @@
 </div>
 
 
-<section class="wrap block" id="hizli-bilgi" aria-labelledby="hizli-bilgi-baslik"><h2 id="hizli-bilgi-baslik">İstanbul Avrupa Yakası çekici: fiyat ve ulaşım bilgisi</h2><div class="services"><article><h3>Fiyat nasıl belirlenir?</h3><p>Mesafe, araç tipi, arıza veya hasar durumu ve gerekli ekipmana göre değişir. İşlem öncesinde güncel fiyatı sorun.</p></article><article><h3>Konumunuzu paylaşın</h3><p>Bulunduğunuz ilçe, açık adres veya harita konumu, araç modeli ve teslim adresi ile fiyat bilgisi isteyin. Aracın hareket edip etmediğini de belirtin.</p></article><article><h3>7/24 iletişim</h3><p>Albanian Oto Kurtarma ile telefon veya WhatsApp üzerinden iletişime geçerek hizmet uygunluğunu ve tahmini ulaşım süresini öğrenin.</p></article></div></section>
+<section class="wrap block" id="hizli-bilgi" aria-labelledby="hizli-bilgi-baslik"><h2 id="hizli-bilgi-baslik">İstanbul Avrupa Yakası çekici: fiyat ve ulaşım bilgisi</h2><div class="services"><article><h3>Çekici fiyatını hemen öğrenin</h3><p>Ücret; alış ve teslim adresleri, araç tipi, mesafe ve ekipman ihtiyacına göre değişir. Konumunuzu ve aracınızın durumunu paylaşarak işlem öncesi fiyat bilgisi alın.</p></article><article><h3>Size uygun çekiciyi sorun</h3><p>Aracınızın modelini, açık konumunu ve tekerleklerinin dönüp dönmediğini belirtin. Kayar kasa veya ahtapot çekici gerekiyorsa bunu baştan bildirin.</p></article><article><h3>Çekici ne zaman gelir?</h3><p>Geliş süresi bulunduğunuz bölgeye, trafiğe ve araç uygunluğuna bağlıdır. 7/24 telefonla veya WhatsApp üzerinden güncel tahmini süreyi sorun.</p></article></div></section>
 <section class="wrap block" id="bolgeler">
 <h2>
 <svg aria-hidden="true" viewBox="0 0 26 26" width="26" height="26">
@@ -222,12 +224,12 @@ HİZMET BÖLGELERİMİZ
 <p>Arızalı veya hareket edemeyen aracınızın servise, tamirhaneye ya da belirlediğiniz adrese taşınması için Albanian Oto Kurtarma ile iletişim kurun.</p>
 </article>
 
-<article>
+<article id="ahtapot-cekici">
 <h3>Ahtapot Çekici Talebi</h3>
 <p>Aracınızın tekerlekleri kilitliyse, hareket edemiyorsa veya bulunduğu noktada platforma erişim kısıtlıysa ahtapot çekici ihtiyacınızı telefonla bildirin. Araç modeli, konum ve erişim koşullarına göre uygun ekipmanı ve fiyatı sorun.</p>
 </article>
 
-<article>
+<article id="kayar-kasa-cekici">
 <h3>Kayar Kasa Çekici Talebi</h3>
 <p>Arızalı ya da kazalı aracınızın servise taşınması için kayar kasa çekici seçeneğini sorun. Aracın yürür durumda olup olmadığını, yerden yüksekliğini ve teslim adresini paylaşın; ekipman uygunluğu ve tahmini ücret işlem öncesinde görüşülür.</p>
 </article>
