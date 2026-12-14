@@ -38,7 +38,7 @@
 
 /* Mobile contact priority */
 @media(max-width:700px){.hero>.hero-copy{grid-row:1}.hero>.ctas{grid-row:2}.hero>figure{grid-row:3}.hero>figure img{height:auto;max-height:180px}.hero>.ctas{margin-top:10px}.hero h1{overflow-wrap:anywhere}.navcall{flex-shrink:0}.sticky .ctas a{min-width:0}.sticky .ctas a span{overflow-wrap:anywhere}body{padding-bottom:calc(100px + env(safe-area-inset-bottom))}}
-.hero-quick{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.hero-quick a{display:inline-flex;align-items:center;min-height:44px;padding:7px 10px;border:1px solid #796d35;border-radius:8px;font-size:13px;font-weight:700;color:#ffe66c;background:#15181b}.hero-quick a:hover{text-decoration:underline}@media(max-width:700px){.hero-quick{gap:5px;margin-top:8px}.hero-quick a{font-size:12px;padding:5px 8px}.hero .ctas{margin-bottom:6px}}
+.hero-quick{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.hero-quick a{display:inline-flex;align-items:center;min-height:44px;padding:7px 10px;border:1px solid #796d35;border-radius:8px;font-size:13px;font-weight:700;color:#ffe66c;background:#15181b}.hero-quick a:hover{text-decoration:underline}@media(max-width:700px){.hero>.hero-quick{grid-row:3;gap:5px;margin-top:0}.hero>figure{grid-row:4}.hero-quick a{font-size:12px;padding:5px 8px}.hero .ctas{margin-bottom:6px}}
 </style>
 <script defer src="assets/contact.js"></script>
 </head>
@@ -77,7 +77,6 @@
 <div class="eyebrow">İSTANBUL AVRUPA YAKASI • 7/24</div>
 <h1>EN YAKIN ÇEKİCİ <em>7/24 OTO KURTARMA</em></h1>
 <p>Aracınız yolda mı kaldı? İstanbul Avrupa Yakası'nda acil çekici için hemen arayın. Konumunuzu paylaşın; çekici uygunluğunu, tahmini geliş süresini ve taşıma ücretini öğrenin.</p>
-<div class="hero-quick" aria-label="Hızlı hizmet bilgisi"><a href="#hizli-bilgi">Çekici fiyatı öğren</a><a href="#hizmetler">Çekici seçenekleri</a><a href="#bolgeler">Hizmet bölgeleri</a></div>
 </div>
 
 <figure>
@@ -101,6 +100,7 @@
 <span>WHATSAPP<small>Konum gönder / bilgi al</small></span>
 </a>
 </div>
+<div class="hero-quick" aria-label="Hızlı hizmet bilgisi"><a href="#hizli-bilgi">Çekici fiyatı öğren</a><a href="#hizmetler">Çekici seçenekleri</a><a href="#bolgeler">Hizmet bölgeleri</a></div>
 </section>
 
 <div class="wrap">
