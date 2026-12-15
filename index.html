@@ -39,6 +39,9 @@
 /* Mobile contact priority */
 @media(max-width:700px){.hero>.hero-copy{grid-row:1}.hero>.ctas{grid-row:2}.hero>figure{grid-row:3}.hero>figure img{height:auto;max-height:180px}.hero>.ctas{margin-top:10px}.hero h1{overflow-wrap:anywhere}.navcall{flex-shrink:0}.sticky .ctas a{min-width:0}.sticky .ctas a span{overflow-wrap:anywhere}body{padding-bottom:calc(100px + env(safe-area-inset-bottom))}}
 .hero-quick{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.hero-quick a{display:inline-flex;align-items:center;min-height:44px;padding:7px 10px;border:1px solid #796d35;border-radius:8px;font-size:13px;font-weight:700;color:#ffe66c;background:#15181b}.hero-quick a:hover{text-decoration:underline}@media(max-width:700px){.hero>.hero-quick{grid-row:3;gap:5px;margin-top:0}.hero>figure{grid-row:4}.hero-quick a{font-size:12px;padding:5px 8px}.hero .ctas{margin-bottom:6px}}
+
+/* Quick regional navigation for visitors arriving from local search ads. */
+.hero-local{grid-column:1/-1;margin:0 0 4px;border:1px solid #796d35;border-radius:9px;background:#15181b}.hero-local summary{padding:10px 12px;cursor:pointer;color:#ffe66c;font-weight:750;min-height:44px}.hero-local-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:6px;padding:0 9px 10px}.hero-local-links a{display:flex;align-items:center;padding:8px;min-height:44px;border:1px solid #4c4d4e;border-radius:6px;font-size:13px}.hero-local-links a:hover{text-decoration:underline}.hero-local summary:focus-visible{outline:3px solid white;outline-offset:3px}@media(max-width:700px){.hero>.hero-local{grid-row:4}.hero>figure{grid-row:5}.hero-local-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <script defer src="assets/contact.js"></script>
 </head>
@@ -76,7 +79,7 @@
 <div class="hero-copy">
 <div class="eyebrow">İSTANBUL AVRUPA YAKASI • 7/24</div>
 <h1>EN YAKIN ÇEKİCİ <em>7/24 OTO KURTARMA</em></h1>
-<p>Aracınız yolda mı kaldı? İstanbul Avrupa Yakası'nda acil çekici için hemen arayın. Konumunuzu paylaşın; çekici uygunluğunu, tahmini geliş süresini ve taşıma ücretini öğrenin.</p>
+<p>Aracınız arızalandı veya kaza mı yaptı? İstanbul Avrupa Yakası’nda 7/24 oto çekici ve kurtarma desteği için arayın. Konumunuza göre uygun ekibi, tahmini geliş süresini ve işlem öncesi fiyatı öğrenin.</p>
 </div>
 
 <figure>
@@ -101,6 +104,7 @@
 </a>
 </div>
 <div class="hero-quick" aria-label="Hızlı hizmet bilgisi"><a href="#hizli-bilgi">Çekici fiyatı öğren</a><a href="#hizmetler">Çekici seçenekleri</a><a href="#bolgeler">Hizmet bölgeleri</a></div>
+<details class="hero-local"><summary>Bulunduğunuz bölgeyi seçin</summary><div class="hero-local-links"><a href="sefakoy-cekici.html">Sefaköy Çekici</a><a href="bahcelievler-cekici.html">Bahçelievler Çekici</a><a href="yesilkoy-cekici.html">Yeşilköy Çekici</a><a href="kucukcekmece-cekici.html">Küçükçekmece Çekici</a><a href="beyoglu-cekici.html">Beyoğlu Çekici</a><a href="esenler-cekici.html">Esenler Çekici</a><a href="bayrampasa-cekici.html">Bayrampaşa Çekici</a><a href="yenibosna-cekici.html">Yenibosna Çekici</a><a href="bagcilar-cekici.html">Bağcılar Çekici</a><a href="zeytinburnu-cekici.html">Zeytinburnu Çekici</a><a href="gungoren-cekici.html">Güngören Çekici</a><a href="levent-cekici.html">Levent Çekici</a><a href="atakoy-cekici.html">Ataköy Çekici</a><a href="merter-cekici.html">Merter Çekici</a><a href="#bolgeler">Tüm hizmet bölgeleri</a></div></details>
 </section>
 
 <div class="wrap">
