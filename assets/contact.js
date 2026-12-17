@@ -17,6 +17,54 @@
   function gtag(){dl.push(arguments);}
   window.gtag=gtag;
 
+  function trackPhone(e,a){
+    const href=a.getAttribute('href');
+    // Preserve native dialing on iOS and embedded browsers that may require a synchronous gesture.
+    const nativeOnly=/iPhone|iPad|iPod|Macintosh|; wv\)|FBAN|FBAV|Instagram/i.test(navigator.userAgent);
+    if(nativeOnly || !e.cancelable || a.target || !/^tel:\+?[0-9 ()-]+$/i.test(href)){
+      gtag('event','conversion',{send_to:phoneConversion});
+      return;
+    }
+
+    // Let the Google tag finish first, but never rely on it to open the dialer.
+    let opened=false;
+    function dial(){
+      if(opened)return;
+      opened=true;
+      clearTimeout(timer);
+      window.location.href=href;
+    }
+    const timer=setTimeout(dial,300);
+    e.preventDefault();
+    try{
+      gtag('event','conversion',{
+        send_to:phoneConversion,
+        event_callback:dial,
+        event_timeout:250
+      });
+    }catch(err){dial();}
+  }
+
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button>0)return;
+    const a=e.target.closest('a[href^="tel:" i],a[data-contact="whatsapp"]');
+    if(!a)return;
+    if(a.getAttribute('href').toLowerCase().startsWith('tel:')){
+      trackPhone(e,a);
+    }else{
+      gtag('event','conversion',{
+        send_to:'AW-18601550927/_ZpQCNTkr8IdEM_I9KVF'
+      });
+      if(choice==='yes'){
+        dl.push({
+          event:'whatsapp_click',
+          placement:a.dataset.placement||'unknown',
+          page_path:location.pathname
+        });
+      }
+    }
+  },true);
+
   gtag('consent','default',{
     ad_storage:'denied',
     ad_user_data:'denied',
@@ -89,29 +137,6 @@
 
   const footer=document.querySelector('footer');
   if(footer)footer.appendChild(settings);
-
- document.addEventListener('click',function(e){
-  const a=e.target.closest('a[href^="tel:"],a[data-contact="whatsapp"]');
-  if(!a)return;
-
-  if(a.getAttribute('href').toLowerCase().startsWith('tel:')){
-    gtag('event','conversion',{
-      send_to:phoneConversion
-    });
-  }else{
-    gtag('event','conversion',{
-      send_to:'AW-18601550927/_ZpQCNTkr8IdEM_I9KVF'
-    });
-
-    if(choice==='yes'){
-      dl.push({
-        event:'whatsapp_click',
-        placement:a.dataset.placement||'unknown',
-        page_path:location.pathname
-      });
-    }
-  }
-});
 
   loadGTM();
 })();
